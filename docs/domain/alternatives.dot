@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 , nodesep=0.15];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  label="مسیرهای جایگزین"; labelloc=t;
+  c1 [shape=box, style=rounded, label="A1. نام خالی یا تکراری، رمز کوتاه"]; r1 [shape=note, label="رد ثبت‌نام با پیام"]; c1 -> r1;
+  c2 [shape=box, style=rounded, label="A2. رمز یا نام کاربری نادرست"]; r2 [shape=note, label="پیام خطا؛ کاربر مهمان می‌ماند"]; c2 -> r2;
+  c3 [shape=box, style=rounded, label="A3. عملیات ۴ تا ۱۲ بدون ورود"]; r3 [shape=note, label="درخواست ورود"]; c3 -> r3;
+  c4 [shape=box, style=rounded, label="A4. نام فهرست نامعتبر یا تکراری"]; r4 [shape=note, label="رد ایجاد فهرست"]; c4 -> r4;
+  c5 [shape=box, style=rounded, label="A5. فهرست دارای کار (حتی انجام‌شده)"]; r5 [shape=note, label="رد حذف با دلیل"]; c5 -> r5;
+  c6 [shape=box, style=rounded, label="A6. شناسه ناموجود یا متعلق به دیگری"]; r6 [shape=note, label="«مورد یافت نشد»"]; c6 -> r6;
+  c7 [shape=box, style=rounded, label="A7. نبود فهرست، کار یا کار عقب‌افتاده"]; r7 [shape=note, label="نمایش پیام مناسب"]; c7 -> r7;
+  c8 [shape=box, style=rounded, label="A8. عنوان، اولویت یا مهلت نامعتبر"]; r8 [shape=note, label="هیچ تغییری ثبت نمی‌شود"]; c8 -> r8;
+  c9 [shape=box, style=rounded, label="A9. ویرایش کار انجام‌شده"]; r9 [shape=note, label="رد ویرایش"]; c9 -> r9;
+  c10 [shape=box, style=rounded, label="A10. وضعیت جدید برابر وضعیت فعلی"]; r10 [shape=note, label="رد تغییر"]; c10 -> r10;
+  c11 [shape=box, style=rounded, label="A11. انصراف از حذف کار"]; r11 [shape=note, label="کار باقی می‌ماند"]; c11 -> r11;
+}

@@ -1,0 +1,23 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 , ranksep=2.2];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  label="داستان ۳: مدیریت کارها"; labelloc=t;
+  u [label="👤\nکاربر", shape=none];
+  s [label="👤\nسامانه", shape=none];
+  data [label="عنوان، اولویت، مهلت", shape=note];
+  task [label="کار", shape=note];
+  view [label="نمای کارهای فهرست", shape=note];
+  conf [label="تأیید حذف", shape=note];
+  over [label="کارهای عقب‌افتاده", shape=note];
+  u -> data [label="1. وارد می‌کند"];
+  s -> data [label="2. اعتبارسنجی می‌کند"];
+  s -> task [label="3. به فهرست اضافه می‌کند"];
+  u -> view [label="4. مشاهده می‌کند"];
+  u -> task [label="5. ویرایش می‌کند"];
+  u -> task [label="6. وضعیتش را تغییر می‌دهد"];
+  u -> conf [label="7. حذف را تأیید می‌کند با"];
+  s -> task [label="8. حذف می‌کند"];
+  u -> over [label="9. مشاهده می‌کند"];
+}
