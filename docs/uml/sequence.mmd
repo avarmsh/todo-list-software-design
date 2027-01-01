@@ -1,0 +1,23 @@
+sequenceDiagram
+    participant User
+    participant Cli
+    participant TaskService
+    participant OwnershipGuard
+    participant Session
+    participant TodoListRepository
+    participant TaskRepository
+    User->>Cli: choose "add task", enter data
+    Cli->>TaskService: addTask(listId, title, priority, deadline)
+    TaskService->>OwnershipGuard: ownList(listId)
+    OwnershipGuard->>Session: requireUserId()
+    Session-->>OwnershipGuard: userId
+    OwnershipGuard->>TodoListRepository: findById(listId)
+    TodoListRepository-->>OwnershipGuard: Optional of TodoList
+    OwnershipGuard-->>TaskService: TodoList
+    TaskService->>TaskService: validate title, priority, deadline
+    TaskService->>TaskRepository: nextId()
+    TaskRepository-->>TaskService: id
+    TaskService->>TaskRepository: save(task)
+    TaskRepository-->>TaskService: stored copy
+    TaskService-->>Cli: return
+    Cli-->>User: success message
