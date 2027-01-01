@@ -1,0 +1,20 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 , ranksep=2.2];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  label="داستان ۱: حساب کاربری (ثبت‌نام، ورود، خروج)"; labelloc=t;
+  g [label="👤\nمهمان", shape=none];
+  u [label="👤\nکاربر", shape=none];
+  s [label="👤\nسامانه", shape=none];
+  cred [label="نام کاربری و رمز", shape=note];
+  acc [label="حساب کاربری", shape=note];
+  ses [label="نشست", shape=note];
+  g -> cred [label="1. وارد می‌کند"];
+  s -> cred [label="2. اعتبارسنجی می‌کند"];
+  s -> acc [label="3. با رمز هش‌شده می‌سازد"];
+  g -> cred [label="4. برای ورود وارد می‌کند"];
+  s -> acc [label="5. تطبیق می‌دهد با"];
+  s -> ses [label="6. آغاز می‌کند"];
+  u -> ses [label="7. پایان می‌دهد"];
+}

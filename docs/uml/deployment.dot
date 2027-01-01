@@ -1,0 +1,16 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 ];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  subgraph cluster_pc { label="«device» User computer";
+    subgraph cluster_os { label="«executionEnvironment» Windows terminal";
+      subgraph cluster_jvm { label="«executionEnvironment» JVM (JDK 21)";
+        app [shape=component, label="«artifact»\ntodo application\n(compiled classes)"];
+        mem [shape=cylinder, label="In-memory data\n(lost on exit)"];
+      }
+    }
+  }
+  user [shape=none, label="👤 User"];
+  user -> app [arrowhead=none, label="stdin / stdout"]; app -> mem [arrowhead=none];
+}

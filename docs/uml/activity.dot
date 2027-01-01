@@ -1,0 +1,18 @@
+digraph G {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 ];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  node [shape=box, style=rounded];
+  s [shape=circle, style=filled, fillcolor=black, label="", width=0.25];
+  e [shape=doublecircle, style=filled, fillcolor=black, label="", width=0.2];
+  a [label="Enter list id, title, priority, deadline"];
+  d1 [shape=diamond, style="", label="Logged in?"];
+  d2 [shape=diamond, style="", label="Own list exists?"];
+  d3 [shape=diamond, style="", label="Title 1..80?"];
+  d4 [shape=diamond, style="", label="Priority 1..3?"];
+  d5 [shape=diamond, style="", label="Deadline empty, or\nvalid and >= today?"];
+  ok [label="Save task with status PENDING"]; msg [label="Show success"]; err [label="Show error\n(data unchanged)"];
+  s -> a -> d1; d1 -> d2 [label="yes"]; d2 -> d3 [label="yes"]; d3 -> d4 [label="yes"]; d4 -> d5 [label="yes"]; d5 -> ok [label="yes"]; ok -> msg -> e;
+  d1 -> err [label="no"]; d2 -> err [label="no"]; d3 -> err [label="no"]; d4 -> err [label="no"]; d5 -> err [label="no"]; err -> e;
+}

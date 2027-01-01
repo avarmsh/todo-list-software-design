@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 ];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  u [shape=record, label="{ali : User|id = 1\lusername = \"ali\"\l}"];
+  h [shape=record, label="{h1 : PasswordHash|salt = \"...\"\lhash = \"...\"\l}"];
+  l1 [shape=record, label="{study : TodoList|id = 1\lownerId = 1\lname = \"درس\"\l}"];
+  l2 [shape=record, label="{home : TodoList|id = 2\lownerId = 1\lname = \"خانه\"\l}"];
+  t1 [shape=record, label="{t1 : Task|id = 1\llistId = 1\ltitle = \"تمرین\"\lpriority = HIGH\ldeadline = 2027-01-03\lstatus = PENDING\l}"];
+  t2 [shape=record, label="{t2 : Task|id = 2\llistId = 1\ltitle = \"مطالعه\"\lpriority = LOW\ldeadline = null\lstatus = DONE\l}"];
+  s [shape=record, label="{session : Session|userId = 1\l}"];
+  u -> h [arrowhead=none];
+  u -> l1 [arrowhead=none];
+  u -> l2 [arrowhead=none];
+  l1 -> t1 [arrowhead=none];
+  l1 -> t2 [arrowhead=none];
+  s -> u [arrowhead=none];
+}

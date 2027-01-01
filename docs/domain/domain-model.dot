@@ -1,0 +1,17 @@
+digraph G {
+  rankdir=TB;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 ];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  User [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«entity»<BR/><B>User</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: int<BR/>- username: String<BR/>- password: PasswordHash<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ id(): int<BR/>+ username(): String<BR/>+ password(): PasswordHash<BR/></TD></TR></TABLE>>];
+  PasswordHash [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«value object»<BR/><B>PasswordHash</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- salt: String<BR/>- hash: String<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ salt(): String<BR/>+ hash(): String<BR/></TD></TR></TABLE>>];
+  TodoList [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«entity»<BR/><B>TodoList</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: int<BR/>- ownerId: int<BR/>- name: String<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ id(): int<BR/>+ ownerId(): int<BR/>+ name(): String<BR/></TD></TR></TABLE>>];
+  Task [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«entity»<BR/><B>Task</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">- id: int<BR/>- listId: int<BR/>- title: String<BR/>- priority: Priority<BR/>- deadline: LocalDate [0..1]<BR/>- status: TaskStatus<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ update(title: String, priority: Priority, deadline: LocalDate): void<BR/>+ setStatus(status: TaskStatus): void<BR/>+ copy(): Task<BR/></TD></TR></TABLE>>];
+  Priority [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«enumeration»<BR/><B>Priority</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">LOW<BR/>MEDIUM<BR/>HIGH<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  TaskStatus [shape=plain, label=<<TABLE BORDER="0" CELLBORDER="1" CELLSPACING="0" CELLPADDING="4"><TR><TD>«enumeration»<BR/><B>TaskStatus</B></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT">PENDING<BR/>DONE<BR/></TD></TR><TR><TD ALIGN="LEFT" BALIGN="LEFT"> </TD></TR></TABLE>>];
+  User -> TodoList [dir=both, arrowhead=none, arrowtail=diamond, style=solid, taillabel="1", headlabel="0..*", label="owns", labeldistance=1.8];
+  TodoList -> Task [dir=both, arrowhead=none, arrowtail=diamond, style=solid, taillabel="1", headlabel="0..*", label="contains", labeldistance=1.8];
+  User -> PasswordHash [dir=both, arrowhead=none, arrowtail=diamond, style=solid, taillabel="1", headlabel="1", label="", labeldistance=1.8];
+  Task -> Priority [dir=both, arrowhead=none, arrowtail=none, style=solid, taillabel="*", headlabel="1", label="", labeldistance=1.8];
+  Task -> TaskStatus [dir=both, arrowhead=none, arrowtail=none, style=solid, taillabel="*", headlabel="1", label="", labeldistance=1.8];
+}
