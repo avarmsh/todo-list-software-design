@@ -2,16 +2,21 @@ package todo.cli;
 
 import todo.model.Task;
 import todo.model.TaskStatus;
+import todo.repository.DataAccessException;
 import todo.service.*;
 
 import java.util.List;
 
 public class Cli {
-    private final TodoService service;
+    private final AuthService auth;
+    private final TodoListService listService;
+    private final TaskService taskService;
     private final ConsoleIO io;
 
-    public Cli(TodoService service, ConsoleIO io) {
-        this.service = service;
+    public Cli(AuthService auth, TodoListService listService, TaskService taskService, ConsoleIO io) {
+        this.auth = auth;
+        this.listService = listService;
+        this.taskService = taskService;
         this.io = io;
     }
 
@@ -19,9 +24,11 @@ public class Cli {
         boolean running = true;
         while (running) {
             try {
-                running = service.isLoggedIn() ? userMenu() : guestMenu();
+                running = auth.isLoggedIn() ? userMenu() : guestMenu();
             } catch (ServiceException e) {
                 io.print(e.getMessage());
+            } catch (DataAccessException e) {
+                io.print("خطا در دسترسی به داده‌ها.");
             } catch (EndOfInput e) {
                 running = false;
             }
@@ -32,11 +39,11 @@ public class Cli {
         io.print("\n1) ثبت‌نام  2) ورود  0) پایان");
         switch (askNumber("انتخاب: ")) {
             case "1" -> {
-                service.register(ask("نام کاربری: "), ask("رمز عبور: "));
+                auth.register(ask("نام کاربری: "), ask("رمز عبور: "));
                 io.print("حساب ساخته شد.");
             }
             case "2" -> {
-                service.login(ask("نام کاربری: "), ask("رمز عبور: "));
+                auth.login(ask("نام کاربری: "), ask("رمز عبور: "));
                 io.print("وارد شدید.");
             }
             case "0" -> {
@@ -54,12 +61,12 @@ public class Cli {
         io.print("10) خروج از حساب  0) پایان");
         switch (askNumber("انتخاب: ")) {
             case "1" -> {
-                service.createList(ask("نام فهرست: "));
+                listService.createList(ask("نام فهرست: "));
                 io.print("فهرست ساخته شد.");
             }
             case "2" -> showLists();
             case "3" -> {
-                service.deleteList(askId("شناسه فهرست: "));
+                listService.deleteList(askId("شناسه فهرست: "));
                 io.print("فهرست حذف شد.");
             }
             case "4" -> addTask();
@@ -69,7 +76,7 @@ public class Cli {
             case "8" -> deleteTask();
             case "9" -> showOverdue();
             case "10" -> {
-                service.logout();
+                auth.logout();
                 io.print("از حساب خارج شدید.");
             }
             case "0" -> {
@@ -81,7 +88,7 @@ public class Cli {
     }
 
     private void showLists() {
-        List<ListSummary> lists = service.getLists();
+        List<ListSummary> lists = listService.getLists();
         if (lists.isEmpty()) {
             io.print("هنوز فهرستی ندارید.");
         }
@@ -95,12 +102,12 @@ public class Cli {
         String title = ask("عنوان: ");
         String priority = askNumber("اولویت (1=کم، 2=متوسط، 3=زیاد): ");
         String deadline = askNumber("مهلت yyyy-mm-dd (خالی = بدون مهلت): ");
-        service.addTask(listId, title, priority, deadline);
+        taskService.addTask(listId, title, priority, deadline);
         io.print("کار اضافه شد.");
     }
 
     private void showTasks() {
-        List<Task> tasks = service.getTasks(askId("شناسه فهرست: "));
+        List<Task> tasks = taskService.getTasks(askId("شناسه فهرست: "));
         if (tasks.isEmpty()) {
             io.print("این فهرست کاری ندارد.");
         }
@@ -114,7 +121,7 @@ public class Cli {
         String title = ask("عنوان جدید (خالی = بدون تغییر): ");
         String priority = askNumber("اولویت جدید 1/2/3 (خالی = بدون تغییر): ");
         String deadline = askNumber("مهلت جدید (خالی = بدون تغییر، - = حذف مهلت): ");
-        service.editTask(taskId, title, priority, deadline);
+        taskService.editTask(taskId, title, priority, deadline);
         io.print("کار ویرایش شد.");
     }
 
@@ -125,16 +132,16 @@ public class Cli {
             io.print("گزینه نامعتبر است.");
             return;
         }
-        service.changeStatus(taskId, choice.equals("1") ? TaskStatus.DONE : TaskStatus.PENDING);
+        taskService.changeStatus(taskId, choice.equals("1") ? TaskStatus.DONE : TaskStatus.PENDING);
         io.print("وضعیت تغییر کرد.");
     }
 
     private void deleteTask() {
         int taskId = askId("شناسه کار: ");
-        Task task = service.getTask(taskId);
+        Task task = taskService.getTask(taskId);
         String answer = ask("کار «" + task.getTitle() + "» حذف شود؟ (y/n): ").strip();
         if (answer.equalsIgnoreCase("y") || answer.equals("بله")) {
-            service.deleteTask(taskId);
+            taskService.deleteTask(taskId);
             io.print("کار حذف شد.");
         } else {
             io.print("حذف لغو شد.");
@@ -142,7 +149,7 @@ public class Cli {
     }
 
     private void showOverdue() {
-        List<OverdueTask> overdue = service.getOverdueTasks();
+        List<OverdueTask> overdue = taskService.getOverdueTasks();
         if (overdue.isEmpty()) {
             io.print("کار عقب‌افتاده‌ای ندارید.");
         }

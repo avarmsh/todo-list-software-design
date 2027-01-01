@@ -18,6 +18,13 @@ public class Task {
         this.deadline = deadline;
     }
 
+    /** An independent copy, so that unsaved changes never touch stored data. */
+    public Task copy() {
+        Task copy = new Task(id, listId, title, priority, deadline);
+        copy.status = status;
+        return copy;
+    }
+
     public int getId() { return id; }
     public int getListId() { return listId; }
     public String getTitle() { return title; }
