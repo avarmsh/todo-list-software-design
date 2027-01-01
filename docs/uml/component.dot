@@ -1,0 +1,15 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 ];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  node [shape=component];
+  cli [label="«component»\nCLI\n(todo.cli)"]; srv [label="«component»\nServices\n(todo.service)"];
+  mem [label="«component»\nIn-memory repositories\n(todo.repository.memory)"]; model [label="«component»\nModel\n(todo.model)"];
+  main [label="«component»\nMain (composition root)"];
+  isrv [shape=circle, label="", width=0.25, xlabel="Service API"]; irepo [shape=circle, label="", width=0.25, xlabel="Repository interfaces\n(todo.repository)"];
+  cli -> isrv [style=dashed, arrowhead=vee, label="uses"]; srv -> isrv [arrowhead=none, label="provides"];
+  srv -> irepo [style=dashed, arrowhead=vee, label="requires"]; mem -> irepo [arrowhead=none, label="provides"];
+  cli -> model [style=dashed, arrowhead=vee]; cli -> irepo [style=dashed, arrowhead=vee, label="DataAccessException"]; srv -> model [style=dashed, arrowhead=vee]; mem -> model [style=dashed, arrowhead=vee];
+  main -> cli [style=dotted]; main -> srv [style=dotted]; main -> mem [style=dotted];
+}
