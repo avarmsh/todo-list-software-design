@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=LR;
+  graph [fontname="DejaVu Sans", dpi=220, nodesep=0.4, ranksep=0.8 , ranksep=2.2];
+  node [fontname="DejaVu Sans", fontsize=11];
+  edge [fontname="DejaVu Sans", fontsize=10];
+  label="داستان ۲: مدیریت فهرست‌ها"; labelloc=t;
+  u [label="👤\nکاربر", shape=none];
+  s [label="👤\nسامانه", shape=none];
+  name [label="نام فهرست", shape=note];
+  list [label="فهرست", shape=note];
+  sum [label="خلاصه فهرست‌ها", shape=note];
+  u -> name [label="1. وارد می‌کند"];
+  s -> name [label="2. اعتبار و یکتایی را بررسی می‌کند"];
+  s -> list [label="3. می‌سازد"];
+  u -> sum [label="4. درخواست می‌دهد"];
+  s -> sum [label="5. با تعداد باقی‌مانده نمایش می‌دهد"];
+  u -> list [label="6. حذف را درخواست می‌دهد برای"];
+  s -> list [label="7. خالی بودن را بررسی و حذف می‌کند"];
+}
